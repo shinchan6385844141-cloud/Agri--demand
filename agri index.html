@@ -1,0 +1,5157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>விவசாயி | Farmer - AgriDemand</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Times New Roman",Times,serif;
+    font-weight:bold;
+
+    background:#f5f1e7;
+
+    color:#24351f;
+}
+
+button,
+input,
+select{
+    font-family:"Times New Roman",Times,serif;
+    font-weight:bold;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+}
+
+
+/* =====================================================
+   FARM COLOR VARIABLES
+===================================================== */
+
+:root{
+
+    --green:#2f6b35;
+    --dark-green:#173f20;
+    --light-green:#e5f1df;
+
+    --leaf:#4d8b3b;
+    --gold:#c79732;
+    --soil:#765331;
+
+    --cream:#f8f3e8;
+    --white:#ffffff;
+
+    --text:#273728;
+    --muted:#6f786d;
+
+    --border:#d9dfcf;
+
+}
+
+
+/* =====================================================
+   LOGIN PAGE
+===================================================== */
+
+#loginPage{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:99999;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:
+
+    linear-gradient(
+        rgba(24,62,27,.68),
+        rgba(24,62,27,.82)
+    ),
+
+    url("https://loremflickr.com/1920/1080/farmer,agriculture,field?lock=812")
+
+    center/cover no-repeat;
+
+}
+
+
+.login-card{
+
+    width:440px;
+
+    max-width:100%;
+
+    background:rgba(255,255,255,.97);
+
+    padding:42px 36px;
+
+    border-radius:26px;
+
+    text-align:center;
+
+    box-shadow:
+    0 30px 90px rgba(0,0,0,.35);
+
+    border-top:7px solid var(--gold);
+
+}
+
+
+.login-logo{
+
+    width:90px;
+
+    height:90px;
+
+    margin:0 auto 16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    font-size:45px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #4f9c43,
+        #245e2c
+    );
+
+    border:6px solid #edf5e8;
+
+    box-shadow:
+    0 8px 25px rgba(47,107,53,.25);
+
+}
+
+
+.login-card h1{
+
+    font-size:34px;
+
+    color:var(--dark-green);
+
+    margin-bottom:7px;
+
+}
+
+
+.login-card h1 span{
+
+    color:var(--leaf);
+
+}
+
+
+.login-subtitle{
+
+    color:var(--muted);
+
+    font-size:15px;
+
+    margin-bottom:27px;
+
+}
+
+
+.login-field{
+
+    text-align:left;
+
+    margin-bottom:18px;
+
+}
+
+
+.login-field label{
+
+    display:block;
+
+    color:#334936;
+
+    margin-bottom:7px;
+
+}
+
+
+.login-field input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:11px;
+
+    border:1px solid #ccd8c7;
+
+    outline:none;
+
+    font-size:16px;
+
+    background:#fbfcf8;
+
+}
+
+
+.login-field input:focus{
+
+    border-color:var(--green);
+
+    box-shadow:
+    0 0 0 4px rgba(47,107,53,.10);
+
+}
+
+
+.login-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:0;
+
+    border-radius:11px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4d8b3b,
+        #245d2d
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    transition:.2s;
+
+}
+
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(36,93,45,.25);
+
+}
+
+
+.login-error{
+
+    display:none;
+
+    color:#c0392b;
+
+    margin-top:12px;
+
+    font-size:14px;
+
+}
+
+
+.login-note{
+
+    margin-top:18px;
+
+    font-size:13px;
+
+    color:#7b8278;
+
+}
+
+
+/* =====================================================
+   LOGIN ANIMATION
+===================================================== */
+
+#loginLoader{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100000;
+
+    background:
+
+    linear-gradient(
+        rgba(20,57,24,.96),
+        rgba(20,57,24,.98)
+    );
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+
+.loader-box{
+
+    width:330px;
+
+    padding:35px;
+
+}
+
+
+.loader-icon{
+
+    font-size:65px;
+
+    animation:
+    farmingBounce 1s infinite alternate;
+
+}
+
+
+@keyframes farmingBounce{
+
+    from{
+        transform:
+        translateY(0)
+        rotate(-5deg);
+    }
+
+    to{
+        transform:
+        translateY(-18px)
+        rotate(5deg);
+    }
+
+}
+
+
+.loader-title{
+
+    font-size:28px;
+
+    margin-top:15px;
+
+}
+
+
+.loader-text{
+
+    color:#d9e9d7;
+
+    margin-top:8px;
+
+}
+
+
+.loader-bar{
+
+    width:100%;
+
+    height:8px;
+
+    background:
+    rgba(255,255,255,.18);
+
+    border-radius:20px;
+
+    margin-top:25px;
+
+    overflow:hidden;
+
+}
+
+
+.loader-progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #c79732,
+        #70a84c
+    );
+
+    animation:
+    loadProgress 1.7s forwards;
+
+}
+
+
+@keyframes loadProgress{
+
+    from{
+        width:0%;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+#mainWebsite{
+
+    display:none;
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:13px 6%;
+
+    background:
+    rgba(255,255,255,.97);
+
+    box-shadow:
+    0 3px 18px rgba(45,64,38,.10);
+
+    border-bottom:
+    3px solid #e8e1ce;
+
+}
+
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--dark-green);
+
+    font-size:24px;
+
+}
+
+
+.logo-symbol{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:25px;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #57974a,
+        #245e2c
+    );
+
+    border:
+    4px solid #edf5e8;
+
+}
+
+
+.logo span{
+
+    color:var(--leaf);
+
+}
+
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+
+}
+
+
+.nav-links a{
+
+    color:#3e503d;
+
+    font-size:16px;
+
+    transition:.2s;
+
+}
+
+
+.nav-links a:hover{
+
+    color:var(--green);
+
+}
+
+
+.logout-btn{
+
+    border:0;
+
+    padding:10px 17px;
+
+    border-radius:9px;
+
+    background:#6d4c2f;
+
+    color:white;
+
+}
+
+
+.menu-btn{
+
+    display:none;
+
+    font-size:28px;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+
+    min-height:680px;
+
+    padding:85px 7%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:60px;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        rgba(247,244,233,.98) 0%,
+        rgba(247,244,233,.92) 48%,
+        rgba(247,244,233,.20) 100%
+    ),
+
+    url("https://loremflickr.com/1600/900/farmer,rice,field?lock=314")
+
+    center/cover no-repeat;
+
+}
+
+
+.hero-left{
+
+    max-width:700px;
+
+}
+
+
+.farm-badge{
+
+    display:inline-block;
+
+    padding:9px 15px;
+
+    border-radius:30px;
+
+    background:#e5efdc;
+
+    color:#39733b;
+
+    font-size:14px;
+
+    margin-bottom:20px;
+
+}
+
+
+.hero h1{
+
+    font-size:67px;
+
+    line-height:1.04;
+
+    color:#263b26;
+
+}
+
+
+.hero h1 span{
+
+    color:#4b873e;
+
+}
+
+
+.hero p{
+
+    margin-top:20px;
+
+    max-width:620px;
+
+    color:#5e6c5b;
+
+    font-size:18px;
+
+    line-height:1.75;
+
+}
+
+
+.buttons{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:30px;
+
+}
+
+
+.btn{
+
+    border:0;
+
+    padding:14px 21px;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+}
+
+
+.green-btn{
+
+    background:
+    linear-gradient(
+        135deg,
+        #4d8b3b,
+        #285f30
+    );
+
+    color:white;
+
+}
+
+
+.green-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+.earth-btn{
+
+    background:#fff;
+
+    color:#6d4c2f;
+
+    border:
+    1px solid #d9ccb6;
+
+}
+
+
+/* =====================================================
+   DEMAND CARD
+===================================================== */
+
+.demand-card{
+
+    width:390px;
+
+    min-width:320px;
+
+    background:
+    rgba(255,255,255,.96);
+
+    border-radius:23px;
+
+    padding:30px;
+
+    box-shadow:
+    0 20px 55px rgba(63,76,48,.18);
+
+    border:
+    1px solid #e0e4d5;
+
+}
+
+
+.card-top{
+
+    color:#7b8278;
+
+    font-size:13px;
+
+}
+
+
+.demand-card h3{
+
+    margin-top:6px;
+
+    font-size:27px;
+
+    color:#29452b;
+
+}
+
+
+.demand-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:25px;
+
+}
+
+
+.high{
+
+    color:#39833a;
+
+}
+
+
+.chart{
+
+    height:155px;
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    border-bottom:
+    1px solid #ddd;
+
+}
+
+
+.bar{
+
+    width:29px;
+
+    background:
+
+    linear-gradient(
+        to top,
+        #477b37,
+        #82ad56
+    );
+
+    border-radius:
+    6px 6px 0 0;
+
+}
+
+
+.bar1{height:40%}
+.bar2{height:53%}
+.bar3{height:47%}
+.bar4{height:69%}
+.bar5{height:62%}
+.bar6{height:82%}
+.bar7{height:95%}
+
+
+.card-location{
+
+    margin-top:18px;
+
+    color:#6d7669;
+
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+section{
+
+    scroll-margin-top:85px;
+
+}
+
+
+.section{
+
+    padding:85px 7%;
+
+}
+
+
+.heading{
+
+    max-width:720px;
+
+    margin:auto;
+
+    text-align:center;
+
+}
+
+
+.heading span{
+
+    color:#6d8b43;
+
+    letter-spacing:2px;
+
+    font-size:14px;
+
+}
+
+
+.heading h2{
+
+    color:#29412a;
+
+    font-size:42px;
+
+    margin:12px 0;
+
+}
+
+
+.heading p{
+
+    color:#737b71;
+
+    line-height:1.7;
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search-box,
+.location-search{
+
+    max-width:650px;
+
+    margin:35px auto 0;
+
+    position:relative;
+
+}
+
+
+.search-box input,
+.location-search input{
+
+    width:100%;
+
+    padding:17px 20px 17px 48px;
+
+    border:
+    1px solid #d2dacb;
+
+    border-radius:13px;
+
+    outline:none;
+
+    font-size:16px;
+
+    background:white;
+
+}
+
+
+.search-box input:focus,
+.location-search input:focus{
+
+    border-color:#4b873e;
+
+    box-shadow:
+    0 0 0 4px rgba(75,135,62,.09);
+
+}
+
+
+.search-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:19px;
+
+}
+
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+
+.features{
+
+    background:#fff;
+
+}
+
+
+.product-grid{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:18px;
+
+}
+
+
+.product-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:23px;
+
+    min-height:170px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #ffffff,
+        #f8f8f1
+    );
+
+    border:
+    1px solid #dfe4d8;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.product-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:5px;
+
+    height:100%;
+
+    background:#70984d;
+
+}
+
+
+.product-card:hover{
+
+    transform:
+    translateY(-6px);
+
+    box-shadow:
+    0 12px 30px rgba(50,72,42,.11);
+
+    border-color:#a7bd95;
+
+}
+
+
+.product-icon{
+
+    font-size:35px;
+
+    margin-bottom:10px;
+
+}
+
+
+.product-card h3{
+
+    color:#315a31;
+
+    font-size:21px;
+
+    margin-bottom:8px;
+
+}
+
+
+.product-card p{
+
+    color:#747d72;
+
+    font-size:14px;
+
+    line-height:1.55;
+
+}
+
+
+.product-tag{
+
+    display:inline-block;
+
+    margin-top:13px;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#e8f0df;
+
+    color:#4b793b;
+
+    font-size:12px;
+
+}
+
+
+.more-container{
+
+    text-align:center;
+
+    margin-top:30px;
+
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS MODAL
+===================================================== */
+
+#productDetailsOverlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9000;
+
+    background:
+    rgba(20,40,21,.68);
+
+    padding:25px;
+
+    overflow-y:auto;
+
+}
+
+
+.product-details{
+
+    max-width:1000px;
+
+    margin:40px auto;
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    position:relative;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.3);
+
+}
+
+
+.close-product{
+
+    position:absolute;
+
+    right:20px;
+
+    top:18px;
+
+    width:42px;
+
+    height:42px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#edf3e9;
+
+    color:#356636;
+
+    font-size:23px;
+
+}
+
+
+.product-detail-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding-right:45px;
+
+}
+
+
+.big-product-icon{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    background:#edf4e6;
+
+}
+
+
+.product-detail-title h2{
+
+    color:#2b512d;
+
+    font-size:34px;
+
+}
+
+
+.product-detail-title p{
+
+    margin-top:5px;
+
+    color:#778075;
+
+}
+
+
+.product-info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:16px;
+
+    margin-top:30px;
+
+}
+
+
+.info-box{
+
+    padding:20px;
+
+    border-radius:14px;
+
+    background:#f7f9f3;
+
+    border:1px solid #dfe7d9;
+
+}
+
+
+.info-box h4{
+
+    color:#3c7039;
+
+    margin-bottom:8px;
+
+    font-size:17px;
+
+}
+
+
+.info-box p{
+
+    color:#657064;
+
+    font-size:14px;
+
+    line-height:1.65;
+
+}
+
+
+.product-full-description{
+
+    margin-top:25px;
+
+    padding:23px;
+
+    border-radius:15px;
+
+    background:#f3eee2;
+
+    border-left:
+    5px solid #bd8e35;
+
+}
+
+
+.product-full-description h4{
+
+    color:#6d4c2f;
+
+    margin-bottom:9px;
+
+}
+
+
+.product-full-description p{
+
+    color:#625e53;
+
+    line-height:1.7;
+
+}
+
+
+.market-section{
+
+    margin-top:27px;
+
+}
+
+
+.market-section h3{
+
+    color:#345e34;
+
+    margin-bottom:12px;
+
+}
+
+
+.market-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+.market-table th,
+.market-table td{
+
+    padding:13px;
+
+    border-bottom:
+    1px solid #e0e5dc;
+
+    text-align:left;
+
+    font-size:14px;
+
+}
+
+
+.market-table th{
+
+    background:#e8f0df;
+
+    color:#3d6838;
+
+}
+
+
+.market-table td{
+
+    color:#667064;
+
+}
+
+
+/* =====================================================
+   LOCATIONS
+===================================================== */
+
+.locations{
+
+    background:#f5f1e7;
+
+}
+
+
+.district-grid{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+
+.district-card{
+
+    padding:20px;
+
+    border-radius:14px;
+
+    background:#fff;
+
+    border:
+    1px solid #dedfd3;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.district-card:hover{
+
+    transform:
+    translateY(-5px);
+
+    border-color:#9ab48a;
+
+    box-shadow:
+    0 10px 25px rgba(55,67,45,.10);
+
+}
+
+
+.district-card h3{
+
+    color:#315d31;
+
+    font-size:18px;
+
+    margin-bottom:7px;
+
+}
+
+
+.district-card p{
+
+    color:#7b8278;
+
+    font-size:13px;
+
+}
+
+
+/* =====================================================
+   DISTRICT DETAILS
+===================================================== */
+
+#districtDetails{
+
+    display:none;
+
+    max-width:1100px;
+
+    margin:35px auto 0;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    border:
+    1px solid #dce5d6;
+
+    box-shadow:
+    0 12px 35px rgba(50,65,45,.10);
+
+}
+
+
+.details-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+
+.details-header h3{
+
+    color:#315f32;
+
+    font-size:30px;
+
+}
+
+
+.close-details{
+
+    width:40px;
+
+    height:40px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#edf3e8;
+
+    color:#3d703b;
+
+    font-size:22px;
+
+}
+
+
+.details-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+
+.detail-box{
+
+    padding:20px;
+
+    border-radius:14px;
+
+    background:#f7f9f4;
+
+    border:1px solid #e0e6da;
+
+}
+
+
+.detail-box h4{
+
+    color:#3c713b;
+
+    margin-bottom:9px;
+
+}
+
+
+.detail-box p{
+
+    color:#687267;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+}
+
+
+/* =====================================================
+   PREDICTION
+===================================================== */
+
+.prediction{
+
+    background:#fff;
+
+}
+
+
+.prediction-box{
+
+    max-width:900px;
+
+    margin:45px auto 0;
+
+    padding:35px;
+
+    background:#f7f9f4;
+
+    border:
+    1px solid #dce5d8;
+
+    border-radius:21px;
+
+}
+
+
+.form{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:20px;
+
+}
+
+
+.field label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#3a4e38;
+
+}
+
+
+.field input,
+.field select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:
+    1px solid #ced9ca;
+
+    border-radius:9px;
+
+    background:white;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+
+.predict{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4b873e,
+        #285f2e
+    );
+
+    color:white;
+
+    font-size:17px;
+
+}
+
+
+.result{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:22px;
+
+    background:#e8f2e1;
+
+    border-left:
+    6px solid #4b873e;
+
+    border-radius:10px;
+
+}
+
+
+.result h3{
+
+    color:#326934;
+
+    margin-bottom:8px;
+
+}
+
+
+.result-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+.clear-history-btn{
+
+    border:0;
+
+    padding:7px 13px;
+
+    border-radius:8px;
+
+    background:#c0392b;
+
+    color:white;
+
+    font-size:13px;
+
+}
+
+
+.result-item{
+
+    padding:14px 0;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+}
+
+
+.result-item + .result-item{
+
+    border-top:
+    1px solid #cddac2;
+
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about{
+
+    background:#e7eddf;
+
+}
+
+
+.farmer-box{
+
+    max-width:1100px;
+
+    margin:45px auto 0;
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:35px;
+
+    align-items:center;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:23px;
+
+    box-shadow:
+    0 12px 35px rgba(52,67,44,.09);
+
+}
+
+
+.farmer-box img{
+
+    width:100%;
+
+    height:420px;
+
+    object-fit:cover;
+
+    border-radius:17px;
+
+}
+
+
+.farmer-text{
+
+    padding:20px;
+
+}
+
+
+.farmer-text h3{
+
+    color:#315f32;
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+
+.tamil-text{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#415541;
+
+    margin-bottom:20px;
+
+}
+
+
+.english-text{
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    color:#6a756a;
+
+}
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.cta{
+
+    margin:70px 7%;
+
+    padding:60px 30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+        rgba(40,74,39,.91),
+        rgba(32,60,33,.95)
+    ),
+
+    url("https://loremflickr.com/1400/600/farm,agriculture?lock=771")
+
+    center/cover;
+
+}
+
+
+.cta h2{
+
+    font-size:38px;
+
+    margin-bottom:12px;
+
+}
+
+
+.cta p{
+
+    color:#dce8d8;
+
+    margin-bottom:25px;
+
+    font-size:17px;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    padding:38px 7%;
+
+    background:#fff;
+
+    border-top:
+    1px solid #dfe4da;
+
+    text-align:center;
+
+    color:#70796e;
+
+    font-size:14px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px){
+
+    .product-grid,
+    .district-grid{
+
+        grid-template-columns:
+        repeat(3,1fr);
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .demand-card{
+
+        width:100%;
+
+        max-width:500px;
+
+    }
+
+    .product-info-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:750px){
+
+    .nav-links{
+
+        display:none;
+
+        position:absolute;
+
+        top:74px;
+
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        flex-direction:column;
+
+        padding:22px;
+
+        border-bottom:
+        1px solid #ddd;
+
+    }
+
+    .nav-links.show{
+
+        display:flex;
+
+    }
+
+    .menu-btn{
+
+        display:block;
+
+    }
+
+    .product-grid,
+    .district-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+    .farmer-box{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .hero h1{
+
+        font-size:48px;
+
+    }
+
+    .details-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:520px){
+
+    .product-grid,
+    .district-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .form{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .hero{
+
+        padding:55px 5%;
+
+    }
+
+    .section{
+
+        padding:65px 5%;
+
+    }
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+    .login-card{
+
+        padding:30px 22px;
+
+    }
+
+    .farmer-box img{
+
+        height:300px;
+
+    }
+
+    .product-details{
+
+        margin:15px auto;
+
+        padding:23px;
+
+    }
+
+    .product-info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .product-detail-title h2{
+
+        font-size:27px;
+
+    }
+
+    .big-product-icon{
+
+        width:60px;
+
+        height:60px;
+
+        font-size:34px;
+
+    }
+
+    .market-table th,
+    .market-table td{
+
+        padding:9px 6px;
+
+        font-size:12px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<div id="loginPage">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            🌾
+        </div>
+
+        <h1>
+            விவசாயி <span>| Farmer</span>
+        </h1>
+
+        <p class="login-subtitle">
+            Smart Agriculture & Farmer Market Platform
+        </p>
+
+        <form onsubmit="loginUser(event)">
+
+            <div class="login-field">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="text"
+                    id="mobileNumber"
+                    maxlength="10"
+                    inputmode="numeric"
+                    placeholder="Enter 10 digit mobile number"
+                    required>
+
+            </div>
+
+
+            <div class="login-field">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                🌱 Enter Farmer Platform →
+
+            </button>
+
+
+            <p
+                class="login-error"
+                id="loginError">
+
+                Please enter a valid 10 digit mobile number and password.
+
+            </p>
+
+        </form>
+
+
+        <p class="login-note">
+
+            Any 10-digit mobile number and any password can be used.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN LOADER
+===================================================== -->
+
+<div id="loginLoader">
+
+    <div class="loader-box">
+
+        <div class="loader-icon">
+            🚜
+        </div>
+
+        <div class="loader-title">
+            Welcome Farmer!
+        </div>
+
+        <div class="loader-text">
+            Preparing your smart farming dashboard...
+        </div>
+
+        <div class="loader-bar">
+
+            <div class="loader-progress">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN WEBSITE
+===================================================== -->
+
+<div id="mainWebsite">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a
+        href="#home"
+        class="logo">
+
+        <div class="logo-symbol">
+            🌾
+        </div>
+
+        விவசாயி<span>| Farmer</span>
+
+    </a>
+
+
+    <div
+        class="menu-btn"
+        onclick="toggleMenu()">
+
+        ☰
+
+    </div>
+
+
+    <div
+        class="nav-links"
+        id="navLinks">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#features">
+            Products
+        </a>
+
+        <a href="#locations">
+            Locations
+        </a>
+
+        <a href="#prediction">
+            Prediction
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+        <button
+            class="logout-btn"
+            onclick="logoutUser()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+    class="hero"
+    id="home">
+
+    <div class="hero-left">
+
+        <div class="farm-badge">
+
+            🌱 SMART FARMING PLATFORM
+
+        </div>
+
+
+        <h1>
+
+            Grow With Nature.<br>
+
+            <span>Sell With Confidence.</span>
+
+        </h1>
+
+
+        <p>
+
+            விவசாயிகளுக்காக உருவாக்கப்பட்ட
+            smart agriculture platform.
+            Crop demand, farming information,
+            district markets and agricultural
+            products அனைத்தையும் ஒரே இடத்தில்
+            எளிதாக தெரிந்து கொள்ளலாம்.
+
+        </p>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn green-btn"
+                onclick="goPrediction()">
+
+                🔮 Predict Crop Demand
+
+            </button>
+
+
+            <button
+                class="btn earth-btn"
+                onclick="goFeatures()">
+
+                🌾 Explore Products
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="demand-card">
+
+        <div class="card-top">
+            TODAY'S SAMPLE DEMAND
+        </div>
+
+        <h3>
+            🍅 Tomato
+        </h3>
+
+
+        <div class="demand-row">
+
+            <strong>
+                High Demand
+            </strong>
+
+            <span class="high">
+                +18.6%
+            </span>
+
+        </div>
+
+
+        <div class="chart">
+
+            <div class="bar bar1"></div>
+
+            <div class="bar bar2"></div>
+
+            <div class="bar bar3"></div>
+
+            <div class="bar bar4"></div>
+
+            <div class="bar bar5"></div>
+
+            <div class="bar bar6"></div>
+
+            <div class="bar bar7"></div>
+
+        </div>
+
+
+        <div class="card-location">
+
+            📍 Tamil Nadu Agriculture Market
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<section
+    class="section features"
+    id="features">
+
+    <div class="heading">
+
+        <span>
+            FARM PRODUCTS
+        </span>
+
+        <h2>
+            Explore Agricultural Products
+        </h2>
+
+        <p>
+            Click any product to view complete farming,
+            soil, season, market and farmer information.
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <span class="search-icon">
+            🔍
+        </span>
+
+        <input
+            type="text"
+            id="productSearch"
+            placeholder="Search Tomato, Rice, Onion..."
+            onkeyup="searchProducts()">
+
+    </div>
+
+
+    <div
+        class="product-grid"
+        id="productGrid">
+
+    </div>
+
+
+    <div
+        class="more-container"
+        id="productMoreContainer">
+
+        <button
+            class="btn green-btn"
+            id="productMoreBtn"
+            onclick="toggleProducts()">
+
+            Show More ↓
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LOCATIONS
+===================================================== -->
+
+<section
+    class="section locations"
+    id="locations">
+
+    <div class="heading">
+
+        <span>
+            TAMIL NADU FARMING
+        </span>
+
+        <h2>
+            Explore Districts
+        </h2>
+
+        <p>
+            Click any district to view farming conditions
+            and local market information.
+        </p>
+
+    </div>
+
+
+    <div class="location-search">
+
+        <span class="search-icon">
+            📍
+        </span>
+
+        <input
+            type="text"
+            id="districtSearch"
+            placeholder="Search Chennai, Salem, Madurai..."
+            onkeyup="searchDistricts()">
+
+    </div>
+
+
+    <div
+        class="district-grid"
+        id="districtGrid">
+
+    </div>
+
+
+    <div
+        class="more-container"
+        id="districtMoreContainer">
+
+        <button
+            class="btn green-btn"
+            id="districtMoreBtn"
+            onclick="toggleDistricts()">
+
+            Show More ↓
+
+        </button>
+
+    </div>
+
+
+    <!-- DISTRICT DETAILS -->
+
+    <div id="districtDetails">
+
+        <div class="details-header">
+
+            <h3 id="detailsTitle">
+                District Details
+            </h3>
+
+            <button
+                class="close-details"
+                onclick="closeDistrictDetails()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+
+                <h4>
+                    🌱 Main Farming
+                </h4>
+
+                <p id="farmingDetails">
+                </p>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <h4>
+                    🚜 Agriculture Type
+                </h4>
+
+                <p id="agricultureDetails">
+                </p>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <h4>
+                    🌦️ Climate
+                </h4>
+
+                <p id="climateDetails">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="market-section">
+
+            <h3>
+                🏪 Local Market Information
+            </h3>
+
+
+            <table class="market-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Market
+                        </th>
+
+                        <th>
+                            Major Product
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Demand
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="marketTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PREDICTION
+===================================================== -->
+
+<section
+    class="section prediction"
+    id="prediction">
+
+    <div class="heading">
+
+        <span>
+            SMART FARMING
+        </span>
+
+        <h2>
+            Crop Demand Prediction
+        </h2>
+
+        <p>
+            Select your crop, district, season and
+            quantity to get a sample demand score.
+        </p>
+
+    </div>
+
+
+    <div class="prediction-box">
+
+        <div class="form">
+
+            <div class="field">
+
+                <label>
+                    🌾 Product
+                </label>
+
+                <select id="crop">
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    📍 District
+                </label>
+
+                <select id="place">
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    🌦️ Season
+                </label>
+
+                <select id="season">
+
+                    <option>
+                        Summer
+                    </option>
+
+                    <option>
+                        Monsoon
+                    </option>
+
+                    <option>
+                        Winter
+                    </option>
+
+                    <option>
+                        All Season
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    ⚖️ Quantity (Kg)
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    placeholder="Enter quantity">
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="predict"
+            onclick="predictDemand()">
+
+            🔮 CHECK DEMAND
+
+        </button>
+
+
+        <div
+            class="result"
+            id="result">
+
+            <div class="result-header">
+
+                <h3 id="resultTitle">
+                    🌱 Prediction History
+                </h3>
+
+                <button
+                    class="clear-history-btn"
+                    onclick="clearPredictionHistory()">
+
+                    Clear All
+
+                </button>
+
+            </div>
+
+            <div id="resultList">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section
+    class="section about"
+    id="about">
+
+    <div class="heading">
+
+        <span>
+            ABOUT FARMER
+        </span>
+
+        <h2>
+            Technology For Every Farmer
+        </h2>
+
+    </div>
+
+
+    <div class="farmer-box">
+
+        <img
+            src="https://loremflickr.com/900/700/farmer,india,agriculture?lock=909"
+            alt="Indian farmer working in agricultural field">
+
+
+        <div class="farmer-text">
+
+            <h3>
+                👨‍🌾 விவசாயி | Farmer
+            </h3>
+
+
+            <p class="tamil-text">
+
+                விவசாயம் நம் நாட்டின் முதுகெலும்பு.
+                விவசாயிகளுக்கு சரியான பயிர் தகவல்,
+                சந்தை தகவல் மற்றும் விவசாய அறிவை
+                எளிமையாக வழங்குவதே
+                இந்த platform-ன் நோக்கம்.
+
+            </p>
+
+
+            <p class="english-text">
+
+                Farmer is designed to bring farming
+                information, crop knowledge, district
+                information and market opportunities
+                together in one simple platform.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta">
+
+    <h2>
+        🌱 Smart Farming Starts Here
+    </h2>
+
+    <p>
+        Explore crops, understand markets and make
+        better farming decisions.
+    </p>
+
+    <button
+        class="btn green-btn"
+        onclick="goPrediction()">
+
+        Start Prediction →
+
+    </button>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    🌾 <strong>
+        விவசாயி | Farmer
+    </strong>
+
+    <br><br>
+
+    Smart Technology for Smarter Agriculture © 2026
+
+</footer>
+
+</div>
+
+
+<!-- =====================================================
+     PRODUCT DETAILS POPUP
+===================================================== -->
+
+<div
+    id="productDetailsOverlay"
+    onclick="closeProductDetails(event)">
+
+    <div
+        class="product-details"
+        onclick="event.stopPropagation()">
+
+        <button
+            class="close-product"
+            onclick="closeProductDetails()">
+
+            ×
+
+        </button>
+
+
+        <div class="product-detail-title">
+
+            <div
+                class="big-product-icon"
+                id="detailProductIcon">
+
+                🌾
+
+            </div>
+
+
+            <div>
+
+                <h2
+                    id="detailProductName">
+
+                    Product
+
+                </h2>
+
+                <p
+                    id="detailProductSubtitle">
+
+                    Agricultural Product
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="product-info-grid">
+
+            <div class="info-box">
+
+                <h4>
+                    🌱 Soil
+                </h4>
+
+                <p id="detailSoil">
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h4>
+                    🌦️ Season
+                </h4>
+
+                <p id="detailSeason">
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h4>
+                    💧 Water
+                </h4>
+
+                <p id="detailWater">
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h4>
+                    🌡️ Climate
+                </h4>
+
+                <p id="detailClimate">
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h4>
+                    📍 Growing Areas
+                </h4>
+
+                <p id="detailAreas">
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <h4>
+                    ⏱️ Crop Duration
+                </h4>
+
+                <p id="detailDuration">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="product-full-description">
+
+            <h4>
+                📖 About This Crop
+            </h4>
+
+            <p
+                id="detailDescription">
+            </p>
+
+        </div>
+
+
+        <div
+            class="market-section">
+
+            <h3>
+                🏪 Market & Farmer Information
+            </h3>
+
+
+            <table class="market-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Information
+                        </th>
+
+                        <th>
+                            Details
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            📈 Market Demand
+                        </td>
+
+                        <td id="detailDemand">
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            💰 Market Opportunity
+                        </td>
+
+                        <td id="detailMarket">
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            👨‍🌾 Farmer Tip
+                        </td>
+
+                        <td id="detailTip">
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            🍽️ Main Uses
+                        </td>
+
+                        <td id="detailUses">
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function loginUser(event){
+
+    event.preventDefault();
+
+
+    const mobile =
+        document
+        .getElementById("mobileNumber")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+
+    const error =
+        document
+        .getElementById("loginError");
+
+
+    /*
+       Only requirement:
+       Mobile must contain exactly 10 digits.
+       Password can be anything.
+    */
+
+
+    if(
+        !/^[0-9]{10}$/.test(mobile)
+        ||
+        password.length === 0
+    ){
+
+        error.style.display =
+            "block";
+
+        return;
+
+    }
+
+
+    error.style.display =
+        "none";
+
+
+    /* Show farming login animation */
+
+    document
+    .getElementById("loginLoader")
+    .style.display =
+        "flex";
+
+
+    setTimeout(() => {
+
+        document
+        .getElementById("loginLoader")
+        .style.display =
+            "none";
+
+
+        document
+        .getElementById("loginPage")
+        .style.display =
+            "none";
+
+
+        document
+        .getElementById("mainWebsite")
+        .style.display =
+            "block";
+
+
+        window.scrollTo({
+            top:0,
+            behavior:"instant"
+        });
+
+
+    },1700);
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logoutUser(){
+
+    document
+    .getElementById("mainWebsite")
+    .style.display =
+        "none";
+
+
+    document
+    .getElementById("loginPage")
+    .style.display =
+        "flex";
+
+
+    document
+    .getElementById("mobileNumber")
+    .value = "";
+
+
+    document
+    .getElementById("password")
+    .value = "";
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+
+}
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+
+/* =====================================================
+   SCROLL FUNCTIONS
+===================================================== */
+
+function goPrediction(){
+
+    document
+    .getElementById("prediction")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+function goFeatures(){
+
+    document
+    .getElementById("features")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   PRODUCT DATABASE
+===================================================== */
+
+const products = [
+
+    {
+        name:"Tomato",
+        emoji:"🍅",
+
+        description:
+        "Popular vegetable crop with strong market demand.",
+
+        soil:
+        "Well-drained sandy loam or loamy soil rich in organic matter.",
+
+        season:
+        "June–July and October–November are commonly suitable planting periods.",
+
+        water:
+        "Regular irrigation is required. Avoid water stagnation.",
+
+        climate:
+        "Moderate warm climate with good sunlight.",
+
+        areas:
+        "Krishnagiri, Dharmapuri, Coimbatore, Salem and Dindigul.",
+
+        duration:
+        "Approximately 3–4 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong demand in wholesale and retail vegetable markets.",
+
+        tip:
+        "Use healthy seedlings and maintain proper irrigation and pest monitoring.",
+
+        uses:
+        "Fresh vegetables, sauces, puree, pickles and food processing."
+
+    },
+
+
+    {
+        name:"Onion",
+        emoji:"🧅",
+
+        description:
+        "Important commercial vegetable crop used throughout India.",
+
+        soil:
+        "Well-drained sandy loam to loamy soil.",
+
+        season:
+        "Suitable seasons vary by region; cooler growing periods are generally preferred.",
+
+        water:
+        "Moderate irrigation at regular intervals.",
+
+        climate:
+        "Cool to moderate climate during bulb development.",
+
+        areas:
+        "Perambalur, Tiruppur, Dindigul, Coimbatore and Namakkal.",
+
+        duration:
+        "Approximately 4–5 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong wholesale demand with seasonal price movement.",
+
+        tip:
+        "Avoid excessive irrigation near maturity to improve storage quality.",
+
+        uses:
+        "Cooking, food processing, pickles and dehydrated products."
+
+    },
+
+
+    {
+        name:"Rice",
+        emoji:"🌾",
+
+        description:
+        "Major food crop and one of Tamil Nadu's most important agricultural products.",
+
+        soil:
+        "Clay loam and fertile alluvial soils with good water retention.",
+
+        season:
+        "Kuruvai, Samba and Navarai seasons depending on irrigation availability.",
+
+        water:
+        "Requires reliable irrigation or rainfall during crop growth.",
+
+        climate:
+        "Warm and humid climate is generally suitable.",
+
+        areas:
+        "Thanjavur, Tiruvarur, Nagapattinam, Trichy and Cuddalore.",
+
+        duration:
+        "Approximately 3–6 months depending on variety.",
+
+        demand:
+        "High",
+
+        market:
+        "Consistent food-market demand throughout the year.",
+
+        tip:
+        "Select suitable varieties based on soil, water availability and season.",
+
+        uses:
+        "Rice, flour, food products, animal feed and processing."
+
+    },
+
+
+    {
+        name:"Banana",
+        emoji:"🍌",
+
+        description:
+        "Important fruit crop with demand in local and wholesale markets.",
+
+        soil:
+        "Deep, fertile, well-drained loamy soil with good organic matter.",
+
+        season:
+        "Can be planted during several periods with suitable irrigation.",
+
+        water:
+        "Requires regular and adequate water supply.",
+
+        climate:
+        "Warm humid tropical conditions are suitable.",
+
+        areas:
+        "Theni, Tirunelveli, Erode, Trichy and Kanyakumari.",
+
+        duration:
+        "Approximately 10–14 months depending on variety.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong fresh-fruit demand and regular wholesale movement.",
+
+        tip:
+        "Provide support to plants and maintain balanced nutrition.",
+
+        uses:
+        "Fresh fruit, chips, sweets, flour and processed foods."
+
+    },
+
+
+    {
+        name:"Mango",
+        emoji:"🥭",
+
+        description:
+        "Major seasonal fruit crop with strong domestic demand.",
+
+        soil:
+        "Deep, well-drained loamy soil is generally preferred.",
+
+        season:
+        "Planting is commonly done with suitable rainfall and soil moisture.",
+
+        water:
+        "Moderate irrigation; water management is important during flowering.",
+
+        climate:
+        "Warm tropical and subtropical climate.",
+
+        areas:
+        "Krishnagiri, Dharmapuri, Salem, Dindigul and Theni.",
+
+        duration:
+        "Perennial crop; commercial bearing depends on variety and age.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong seasonal market with fresh fruit and processing demand.",
+
+        tip:
+        "Pruning, pest monitoring and balanced nutrition improve fruit quality.",
+
+        uses:
+        "Fresh fruit, juice, pulp, pickles, jams and processing."
+
+    },
+
+
+    {
+        name:"Coconut",
+        emoji:"🥥",
+
+        description:
+        "Major plantation crop supporting farmers across many Tamil Nadu regions.",
+
+        soil:
+        "Well-drained sandy loam, red loam and suitable alluvial soils.",
+
+        season:
+        "Can be established during periods with adequate moisture.",
+
+        water:
+        "Regular irrigation improves yield in dry regions.",
+
+        climate:
+        "Warm humid tropical climate.",
+
+        areas:
+        "Coimbatore, Tiruppur, Erode, Thanjavur and Kanyakumari.",
+
+        duration:
+        "Perennial plantation crop.",
+
+        demand:
+        "High",
+
+        market:
+        "Demand exists for tender coconut, mature nuts and copra.",
+
+        tip:
+        "Maintain basin moisture, nutrition and regular pest monitoring.",
+
+        uses:
+        "Cooking, oil, copra, coir, tender coconut and processing."
+
+    },
+
+
+    {
+        name:"Groundnut",
+        emoji:"🥜",
+
+        description:
+        "Important oilseed and food crop suitable for several dry farming regions.",
+
+        soil:
+        "Light, well-drained sandy loam or red soil.",
+
+        season:
+        "Season depends on rainfall and irrigation availability.",
+
+        water:
+        "Moderate water requirement with careful moisture management.",
+
+        climate:
+        "Warm climate with moderate rainfall.",
+
+        areas:
+        "Villupuram, Tiruvannamalai, Vellore, Namakkal and Erode.",
+
+        duration:
+        "Approximately 3–5 months.",
+
+        demand:
+        "Medium to High",
+
+        market:
+        "Demand from oil mills, food markets and traders.",
+
+        tip:
+        "Avoid waterlogging and maintain suitable soil moisture during pod development.",
+
+        uses:
+        "Groundnut oil, snacks, food products and animal feed."
+
+    },
+
+
+    {
+        name:"Sugarcane",
+        emoji:"🎋",
+
+        description:
+        "Major commercial crop used primarily for sugar production.",
+
+        soil:
+        "Deep fertile loamy soil with good drainage and moisture retention.",
+
+        season:
+        "Planting season depends on region and irrigation availability.",
+
+        water:
+        "High water requirement compared with many dryland crops.",
+
+        climate:
+        "Warm climate with adequate sunlight and moisture.",
+
+        areas:
+        "Erode, Coimbatore, Tiruchirappalli, Cuddalore and Thanjavur.",
+
+        duration:
+        "Approximately 10–14 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong linkage with sugar mills and industrial processing.",
+
+        tip:
+        "Use healthy setts and maintain proper irrigation and nutrient management.",
+
+        uses:
+        "Sugar, jaggery, ethanol, juice and industrial products."
+
+    },
+
+
+    {
+        name:"Potato",
+        emoji:"🥔",
+
+        description:
+        "Important tuber crop with regular food-market demand.",
+
+        soil:
+        "Loose, fertile and well-drained sandy loam soil.",
+
+        season:
+        "Cool growing season is generally preferred.",
+
+        water:
+        "Moderate irrigation with consistent soil moisture.",
+
+        climate:
+        "Cool to moderate climate.",
+
+        areas:
+        "The Nilgiris, Dindigul and selected hill regions.",
+
+        duration:
+        "Approximately 3–4 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Regular demand from wholesale and food processing markets.",
+
+        tip:
+        "Use quality seed tubers and avoid water stagnation.",
+
+        uses:
+        "Fresh vegetables, chips, fries and food processing."
+
+    },
+
+
+    {
+        name:"Turmeric",
+        emoji:"🟡",
+
+        description:
+        "Important spice and commercial crop with processing demand.",
+
+        soil:
+        "Fertile, well-drained loamy soil rich in organic matter.",
+
+        season:
+        "Usually planted with suitable monsoon moisture.",
+
+        water:
+        "Moderate to high depending on rainfall and soil type.",
+
+        climate:
+        "Warm and humid climate.",
+
+        areas:
+        "Erode, Salem, Namakkal and Coimbatore.",
+
+        duration:
+        "Approximately 7–9 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong spice, processing and trading demand.",
+
+        tip:
+        "Maintain drainage and monitor rhizome diseases.",
+
+        uses:
+        "Spice, turmeric powder, food processing and traditional products."
+
+    },
+
+
+    {
+        name:"Cotton",
+        emoji:"🌿",
+
+        description:
+        "Important commercial fibre crop supporting the textile industry.",
+
+        soil:
+        "Black soil and suitable well-drained loamy soils.",
+
+        season:
+        "Varies according to rainfall and irrigation conditions.",
+
+        water:
+        "Moderate water requirement depending on variety.",
+
+        climate:
+        "Warm climate with a long frost-free period.",
+
+        areas:
+        "Coimbatore, Tiruppur, Virudhunagar, Salem and Madurai.",
+
+        duration:
+        "Approximately 5–7 months.",
+
+        demand:
+        "Medium to High",
+
+        market:
+        "Linked to textile mills, ginners and cotton traders.",
+
+        tip:
+        "Monitor bollworms and maintain balanced nutrition.",
+
+        uses:
+        "Textile fibre, cottonseed oil and related products."
+
+    },
+
+
+    {
+        name:"Chilli",
+        emoji:"🌶️",
+
+        description:
+        "Popular spice crop with strong domestic and processing demand.",
+
+        soil:
+        "Well-drained loamy soil with good organic matter.",
+
+        season:
+        "Planting season depends on irrigation and regional conditions.",
+
+        water:
+        "Moderate irrigation with careful moisture control.",
+
+        climate:
+        "Warm climate with suitable sunlight.",
+
+        areas:
+        "Ramanathapuram, Virudhunagar, Sivaganga and Thoothukudi.",
+
+        duration:
+        "Approximately 4–7 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong demand for fresh and dried chilli.",
+
+        tip:
+        "Monitor sucking pests and maintain proper field sanitation.",
+
+        uses:
+        "Spice, chilli powder, sauces and food processing."
+
+    },
+
+
+    {
+        name:"Brinjal",
+        emoji:"🍆",
+
+        description:
+        "Common vegetable crop cultivated across many Tamil Nadu districts.",
+
+        soil:
+        "Fertile, well-drained loamy soil.",
+
+        season:
+        "Can be cultivated during multiple seasons with irrigation.",
+
+        water:
+        "Regular irrigation is beneficial.",
+
+        climate:
+        "Warm climate with good sunlight.",
+
+        areas:
+        "Most vegetable-growing districts across Tamil Nadu.",
+
+        duration:
+        "Approximately 3–6 months.",
+
+        demand:
+        "Medium to High",
+
+        market:
+        "Regular demand in local vegetable markets.",
+
+        tip:
+        "Monitor fruit and shoot borer and maintain field hygiene.",
+
+        uses:
+        "Fresh vegetable, curries and food preparation."
+
+    },
+
+
+    {
+        name:"Drumstick",
+        emoji:"🌿",
+
+        description:
+        "Popular vegetable crop especially important in southern Tamil Nadu.",
+
+        soil:
+        "Well-drained sandy loam and loamy soils.",
+
+        season:
+        "Can be grown with suitable moisture and warm weather.",
+
+        water:
+        "Moderate irrigation after establishment.",
+
+        climate:
+        "Warm tropical climate.",
+
+        areas:
+        "Thoothukudi, Tirunelveli, Madurai and Dindigul.",
+
+        duration:
+        "Perennial or annual depending on cultivation system.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong local and regional vegetable demand.",
+
+        tip:
+        "Regular pruning helps maintain productive branches.",
+
+        uses:
+        "Vegetable pods, leaves and traditional food preparations."
+
+    },
+
+
+    {
+        name:"Tapioca",
+        emoji:"🌱",
+
+        description:
+        "Important tuber crop cultivated especially in parts of western Tamil Nadu.",
+
+        soil:
+        "Red loamy and well-drained soils are generally suitable.",
+
+        season:
+        "Planting is linked to rainfall and soil moisture.",
+
+        water:
+        "Moderate requirement depending on rainfall.",
+
+        climate:
+        "Warm tropical climate.",
+
+        areas:
+        "Salem, Namakkal, Erode and surrounding regions.",
+
+        duration:
+        "Approximately 8–12 months.",
+
+        demand:
+        "Medium to High",
+
+        market:
+        "Demand from starch, food and processing industries.",
+
+        tip:
+        "Maintain good drainage and weed management.",
+
+        uses:
+        "Starch, flour, chips and industrial processing."
+
+    },
+
+
+    {
+        name:"Wheat",
+        emoji:"🌾",
+
+        description:
+        "Important cereal crop used for food and flour production.",
+
+        soil:
+        "Fertile well-drained loam soil.",
+
+        season:
+        "Cool season crop; cultivation in Tamil Nadu is region-specific.",
+
+        water:
+        "Moderate irrigation at important growth stages.",
+
+        climate:
+        "Cool and dry conditions during grain development.",
+
+        areas:
+        "Limited cultivation in suitable regions and irrigated areas.",
+
+        duration:
+        "Approximately 4–5 months.",
+
+        demand:
+        "High",
+
+        market:
+        "Strong food and flour market demand.",
+
+        tip:
+        "Use regionally suitable varieties and avoid excessive moisture.",
+
+        uses:
+        "Flour, bread, bakery products and food processing."
+
+    }
+
+];
+
+
+/* =====================================================
+   PRODUCT DISPLAY
+===================================================== */
+
+let showAllProducts = false;
+
+
+function displayProducts(list){
+
+    const grid =
+        document.getElementById("productGrid");
+
+
+    const moreContainer =
+        document
+        .getElementById("productMoreContainer");
+
+
+    const moreBtn =
+        document
+        .getElementById("productMoreBtn");
+
+
+    grid.innerHTML = "";
+
+
+    if(list.length === 0){
+
+        grid.innerHTML = `
+
+            <div class="no-result">
+
+                No product found.
+
+            </div>
+
+        `;
+
+        moreContainer.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    const search =
+        document
+        .getElementById("productSearch")
+        .value
+        .trim();
+
+
+    let visible;
+
+
+    if(search !== ""){
+
+        visible = list;
+
+        moreContainer.style.display =
+            "none";
+
+    }
+
+    else{
+
+        visible =
+            showAllProducts
+            ? list
+            : list.slice(0,8);
+
+
+        moreContainer.style.display =
+            list.length > 8
+            ? "block"
+            : "none";
+
+
+        moreBtn.textContent =
+            showAllProducts
+            ? "Show Less ↑"
+            : "Show More ↓";
+
+    }
+
+
+    visible.forEach(product => {
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "product-card";
+
+
+        card.onclick =
+            () => showProductDetails(product);
+
+
+        card.innerHTML = `
+
+            <div class="product-icon">
+
+                ${product.emoji}
+
+            </div>
+
+
+            <h3>
+
+                ${product.name}
+
+            </h3>
+
+
+            <p>
+
+                ${product.description}
+
+            </p>
+
+
+            <span class="product-tag">
+
+                Click for Full Details →
+
+            </span>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   PRODUCT SEARCH
+===================================================== */
+
+function searchProducts(){
+
+    const search =
+        document
+        .getElementById("productSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const filtered =
+        products.filter(product =>
+
+            product.name
+            .toLowerCase()
+            .includes(search)
+
+        );
+
+
+    displayProducts(filtered);
+
+}
+
+
+/* =====================================================
+   PRODUCT TOGGLE
+===================================================== */
+
+function toggleProducts(){
+
+    showAllProducts =
+        !showAllProducts;
+
+
+    displayProducts(products);
+
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS
+===================================================== */
+
+function showProductDetails(product){
+
+    document
+    .getElementById("detailProductIcon")
+    .textContent =
+        product.emoji;
+
+
+    document
+    .getElementById("detailProductName")
+    .textContent =
+        product.name;
+
+
+    document
+    .getElementById("detailProductSubtitle")
+    .textContent =
+        "Complete Agricultural Information";
+
+
+    document
+    .getElementById("detailSoil")
+    .textContent =
+        product.soil;
+
+
+    document
+    .getElementById("detailSeason")
+    .textContent =
+        product.season;
+
+
+    document
+    .getElementById("detailWater")
+    .textContent =
+        product.water;
+
+
+    document
+    .getElementById("detailClimate")
+    .textContent =
+        product.climate;
+
+
+    document
+    .getElementById("detailAreas")
+    .textContent =
+        product.areas;
+
+
+    document
+    .getElementById("detailDuration")
+    .textContent =
+        product.duration;
+
+
+    document
+    .getElementById("detailDescription")
+    .textContent =
+        product.description;
+
+
+    document
+    .getElementById("detailDemand")
+    .textContent =
+        product.demand;
+
+
+    document
+    .getElementById("detailMarket")
+    .textContent =
+        product.market;
+
+
+    document
+    .getElementById("detailTip")
+    .textContent =
+        product.tip;
+
+
+    document
+    .getElementById("detailUses")
+    .textContent =
+        product.uses;
+
+
+    document
+    .getElementById("productDetailsOverlay")
+    .style.display =
+        "block";
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* =====================================================
+   CLOSE PRODUCT DETAILS
+===================================================== */
+
+function closeProductDetails(event){
+
+    if(
+        event
+        &&
+        event.target.id !==
+        "productDetailsOverlay"
+    ){
+
+        return;
+
+    }
+
+
+    document
+    .getElementById("productDetailsOverlay")
+    .style.display =
+        "none";
+
+
+    document.body.style.overflow =
+        "auto";
+
+}
+
+
+/* =====================================================
+   DISTRICTS
+===================================================== */
+
+const districts = [
+
+    "Ariyalur",
+    "Chengalpattu",
+    "Chennai",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kancheepuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Mayiladuthurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "The Nilgiris",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Viluppuram",
+    "Virudhunagar"
+
+];
+
+
+let showAllDistricts = false;
+
+
+/* =====================================================
+   DISTRICT DATA
+===================================================== */
+
+const districtInfo = {
+
+    "Chennai":{
+
+        farming:
+        "Urban and peri-urban vegetables, terrace farming, nursery plants and small-scale horticulture.",
+
+        agriculture:
+        "Urban and peri-urban agriculture.",
+
+        climate:
+        "Hot and humid coastal climate.",
+
+        markets:[
+            ["Koyambedu Market","Vegetables & Fruits","Active","High"],
+            ["Chennai Wholesale Market","Vegetables","Active","High"],
+            ["Local Retail Markets","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Coimbatore":{
+
+        farming:
+        "Coconut, vegetables, banana, maize, turmeric, groundnut and fodder crops.",
+
+        agriculture:
+        "Irrigated and dryland farming.",
+
+        climate:
+        "Warm climate with moderate rainfall.",
+
+        markets:[
+            ["Ukkadam Market","Vegetables & Fruits","Active","High"],
+            ["Coimbatore Wholesale Market","Coconut & Vegetables","Active","High"],
+            ["Mettupalayam Market","Banana & Vegetables","Active","Medium"]
+        ]
+
+    },
+
+
+    "Salem":{
+
+        farming:
+        "Mango, tapioca, turmeric, vegetables and traditional crops.",
+
+        agriculture:
+        "Dryland and irrigated agriculture.",
+
+        climate:
+        "Warm climate with seasonal rainfall.",
+
+        markets:[
+            ["Salem Market","Mango & Vegetables","Active","High"],
+            ["Salem Wholesale Market","Tapioca","Active","High"],
+            ["Local Agricultural Market","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Madurai":{
+
+        farming:
+        "Banana, vegetables, jasmine, paddy and pulses.",
+
+        agriculture:
+        "Irrigated agriculture and horticulture.",
+
+        climate:
+        "Hot semi-dry climate.",
+
+        markets:[
+            ["Mattuthavani Market","Vegetables & Fruits","Active","High"],
+            ["Madurai Wholesale Market","Vegetables","Active","High"],
+            ["Local Flower Market","Jasmine & Flowers","Active","High"]
+        ]
+
+    },
+
+
+    "Thanjavur":{
+
+        farming:
+        "Paddy, banana, sugarcane, pulses and coconut.",
+
+        agriculture:
+        "Delta irrigation agriculture.",
+
+        climate:
+        "Warm and humid delta climate.",
+
+        markets:[
+            ["Thanjavur Market","Paddy & Vegetables","Active","High"],
+            ["Kumbakonam Market","Rice & Vegetables","Active","High"],
+            ["Local Agricultural Market","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Erode":{
+
+        farming:
+        "Turmeric, banana, coconut, sugarcane and vegetables.",
+
+        agriculture:
+        "Commercial and irrigated agriculture.",
+
+        climate:
+        "Warm and moderately dry.",
+
+        markets:[
+            ["Erode Market","Turmeric","Active","High"],
+            ["Erode Vegetable Market","Vegetables","Active","High"],
+            ["Bhavani Market","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Tiruppur":{
+
+        farming:
+        "Coconut, vegetables, maize, groundnut and fodder crops.",
+
+        agriculture:
+        "Dryland and irrigated farming.",
+
+        climate:
+        "Warm and relatively dry.",
+
+        markets:[
+            ["Tiruppur Market","Vegetables","Active","High"],
+            ["Palladam Market","Coconut","Active","Medium"],
+            ["Local Agricultural Market","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Kanyakumari":{
+
+        farming:
+        "Coconut, banana, rubber, vegetables and paddy.",
+
+        agriculture:
+        "Plantation and irrigated farming.",
+
+        climate:
+        "Humid tropical coastal climate.",
+
+        markets:[
+            ["Nagercoil Market","Vegetables & Fruits","Active","High"],
+            ["Kanyakumari Market","Coconut & Banana","Active","High"],
+            ["Local Farm Market","Mixed Crops","Active","Medium"]
+        ]
+
+    },
+
+
+    "Dindigul":{
+
+        farming:
+        "Vegetables, flowers, coconut, banana and groundnut.",
+
+        agriculture:
+        "Horticulture and mixed farming.",
+
+        climate:
+        "Warm semi-dry climate.",
+
+        markets:[
+            ["Dindigul Market","Vegetables","Active","High"],
+            ["Oddanchatram Market","Vegetables","Active","High"],
+            ["Local Agricultural Market","Mixed Crops","Active","Medium"]
+        ]
+
+    }
+
+};
+
+
+/* =====================================================
+   DEFAULT DISTRICT DATA
+===================================================== */
+
+function getDistrictInfo(district){
+
+    if(districtInfo[district]){
+
+        return districtInfo[district];
+
+    }
+
+
+    return {
+
+        farming:
+        "Paddy, vegetables, pulses, groundnut, coconut and locally suitable horticultural crops.",
+
+        agriculture:
+        "Mixed farming with irrigated and rain-fed agriculture.",
+
+        climate:
+        "Agricultural conditions vary according to season, rainfall and local geography.",
+
+        markets:[
+
+            [
+                district + " Agricultural Market",
+                "Vegetables & Local Crops",
+                "Active",
+                "Medium"
+            ],
+
+            [
+                district + " Wholesale Market",
+                "Mixed Agricultural Products",
+                "Active",
+                "Medium"
+            ],
+
+            [
+                "Local Farmers Market",
+                "Fresh Farm Produce",
+                "Active",
+                "Medium"
+            ]
+
+        ]
+
+    };
+
+}
+
+
+/* =====================================================
+   DISPLAY DISTRICTS
+===================================================== */
+
+function displayDistricts(list){
+
+    const grid =
+        document.getElementById("districtGrid");
+
+
+    const moreContainer =
+        document
+        .getElementById("districtMoreContainer");
+
+
+    const moreBtn =
+        document
+        .getElementById("districtMoreBtn");
+
+
+    grid.innerHTML = "";
+
+
+    if(list.length === 0){
+
+        grid.innerHTML = `
+
+            <div class="no-result">
+
+                No district found.
+
+            </div>
+
+        `;
+
+        moreContainer.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    const search =
+        document
+        .getElementById("districtSearch")
+        .value
+        .trim();
+
+
+    let visible;
+
+
+    if(search !== ""){
+
+        visible = list;
+
+        moreContainer.style.display =
+            "none";
+
+    }
+
+    else{
+
+        visible =
+            showAllDistricts
+            ? list
+            : list.slice(0,8);
+
+
+        moreContainer.style.display =
+            list.length > 8
+            ? "block"
+            : "none";
+
+
+        moreBtn.textContent =
+            showAllDistricts
+            ? "Show Less ↑"
+            : "Show More ↓";
+
+    }
+
+
+    visible.forEach(district => {
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "district-card";
+
+
+        card.onclick =
+            () => showDistrictDetails(district);
+
+
+        card.innerHTML = `
+
+            <h3>
+
+                📍 ${district}
+
+            </h3>
+
+
+            <p>
+
+                Click for farming & market details →
+
+            </p>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   DISTRICT SEARCH
+===================================================== */
+
+function searchDistricts(){
+
+    const search =
+        document
+        .getElementById("districtSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const filtered =
+        districts.filter(district =>
+
+            district
+            .toLowerCase()
+            .includes(search)
+
+        );
+
+
+    displayDistricts(filtered);
+
+}
+
+
+/* =====================================================
+   DISTRICT TOGGLE
+===================================================== */
+
+function toggleDistricts(){
+
+    showAllDistricts =
+        !showAllDistricts;
+
+
+    displayDistricts(districts);
+
+}
+
+
+/* =====================================================
+   SHOW DISTRICT DETAILS
+===================================================== */
+
+function showDistrictDetails(district){
+
+    const info =
+        getDistrictInfo(district);
+
+
+    document
+    .getElementById("detailsTitle")
+    .textContent =
+        "📍 " +
+        district +
+        " - Farming & Market";
+
+
+    document
+    .getElementById("farmingDetails")
+    .textContent =
+        info.farming;
+
+
+    document
+    .getElementById("agricultureDetails")
+    .textContent =
+        info.agriculture;
+
+
+    document
+    .getElementById("climateDetails")
+    .textContent =
+        info.climate;
+
+
+    const table =
+        document
+        .getElementById("marketTableBody");
+
+
+    table.innerHTML = "";
+
+
+    info.markets.forEach(market => {
+
+        const row =
+            document.createElement("tr");
+
+
+        row.innerHTML = `
+
+            <td>
+                ${market[0]}
+            </td>
+
+            <td>
+                ${market[1]}
+            </td>
+
+            <td>
+                🟢 ${market[2]}
+            </td>
+
+            <td>
+                <strong>
+                    ${market[3]}
+                </strong>
+            </td>
+
+        `;
+
+
+        table.appendChild(row);
+
+    });
+
+
+    const details =
+        document
+        .getElementById("districtDetails");
+
+
+    details.style.display =
+        "block";
+
+
+    details.scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+/* =====================================================
+   CLOSE DISTRICT DETAILS
+===================================================== */
+
+function closeDistrictDetails(){
+
+    document
+    .getElementById("districtDetails")
+    .style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   CROP SELECT
+===================================================== */
+
+const cropSelect =
+    document.getElementById("crop");
+
+
+products.forEach(product => {
+
+    const option =
+        document.createElement("option");
+
+
+    option.value =
+        product.name;
+
+
+    option.textContent =
+        product.emoji +
+        " " +
+        product.name;
+
+
+    cropSelect.appendChild(option);
+
+});
+
+
+/* =====================================================
+   DISTRICT SELECT
+===================================================== */
+
+const placeSelect =
+    document.getElementById("place");
+
+
+districts.forEach(district => {
+
+    const option =
+        document.createElement("option");
+
+
+    option.value =
+        district;
+
+
+    option.textContent =
+        district;
+
+
+    placeSelect.appendChild(option);
+
+});
+
+
+/* =====================================================
+   DEMAND PREDICTION (now stores full history)
+===================================================== */
+
+let predictionHistory = [];
+
+
+function predictDemand(){
+
+    const crop =
+        document
+        .getElementById("crop")
+        .value;
+
+
+    const place =
+        document
+        .getElementById("place")
+        .value;
+
+
+    const season =
+        document
+        .getElementById("season")
+        .value;
+
+
+    const quantity =
+        document
+        .getElementById("quantity")
+        .value;
+
+
+    if(
+        quantity === ""
+        ||
+        quantity <= 0
+    ){
+
+        alert(
+            "Please enter a valid quantity!"
+        );
+
+        return;
+
+    }
+
+
+    const highDemand = [
+
+        "Tomato",
+        "Onion",
+        "Rice",
+        "Banana",
+        "Mango",
+        "Coconut",
+        "Sugarcane",
+        "Turmeric",
+        "Chilli"
+
+    ];
+
+
+    let score;
+
+
+    if(
+        highDemand.includes(crop)
+    ){
+
+        score =
+            Math.floor(
+                Math.random()*10
+            ) + 88;
+
+    }
+
+    else{
+
+        score =
+            Math.floor(
+                Math.random()*15
+            ) + 72;
+
+    }
+
+
+    let demand;
+
+
+    if(score >= 85){
+
+        demand =
+            "High Demand";
+
+    }
+
+    else if(score >= 70){
+
+        demand =
+            "Medium Demand";
+
+    }
+
+    else{
+
+        demand =
+            "Low Demand";
+
+    }
+
+
+    /* store this prediction at the top of the list */
+
+    predictionHistory.unshift({
+
+        crop,
+        place,
+        season,
+        quantity,
+        score,
+        demand,
+
+        time:
+            new Date()
+            .toLocaleTimeString()
+
+    });
+
+
+    renderPredictionHistory();
+
+
+    document
+    .getElementById("result")
+    .style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   RENDER PREDICTION HISTORY
+===================================================== */
+
+function renderPredictionHistory(){
+
+    const list =
+        document
+        .getElementById("resultList");
+
+
+    list.innerHTML = "";
+
+
+    if(predictionHistory.length === 0){
+
+        list.innerHTML = `
+
+            <p>
+
+                No predictions yet.
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    predictionHistory.forEach(p => {
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "result-item";
+
+
+        item.innerHTML = `
+
+            <b>🌱 ${p.demand}</b>
+            &nbsp;
+            <span style="color:#7b8278;font-size:12px;">
+                ${p.time}
+            </span>
+
+            <br>
+
+            <b>Product:</b> ${p.crop}
+            &nbsp;|&nbsp;
+            <b>District:</b> ${p.place}
+            &nbsp;|&nbsp;
+            <b>Season:</b> ${p.season}
+
+            <br>
+
+            <b>Quantity:</b> ${p.quantity} Kg
+            &nbsp;|&nbsp;
+            <b>Demand Score:</b> ${p.score}%
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* =====================================================
+   CLEAR PREDICTION HISTORY
+===================================================== */
+
+function clearPredictionHistory(){
+
+    predictionHistory = [];
+
+    renderPredictionHistory();
+
+}
+
+
+/* =====================================================
+   MOBILE NAV CLOSE
+===================================================== */
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        () => {
+
+            document
+            .getElementById("navLinks")
+            .classList.remove("show");
+
+        }
+    );
+
+});
+
+
+/* =====================================================
+   INITIAL DISPLAY
+===================================================== */
+
+displayProducts(products);
+
+displayDistricts(districts);
+
+</script>
+
+</body>
+</html>
